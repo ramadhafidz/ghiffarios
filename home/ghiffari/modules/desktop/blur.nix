@@ -52,6 +52,17 @@ org.quickshell
     # Disable Baloo file indexer to save CPU and disk I/O
     $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$HOME/.config/baloofilerc" --group "Basic Settings" --key "Indexing-Enabled" --type bool false
 
+    # Configure Klassy titlebar transparency to 0% (transparent blur matching terminal)
+    KLASSYRC="$HOME/.config/klassy/klassyrc"
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group TitleBarOpacity --key ActiveTitleBarOpacity 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group TitleBarOpacity --key InactiveTitleBarOpacity 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group TitleBarOpacity --key TitleBarOpacityActive 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group TitleBarOpacity --key TitleBarOpacityInactive 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group Windeco --key ActiveTitleBarOpacity 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group Windeco --key InactiveTitleBarOpacity 0
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group Windeco --key BlurTransparentTitleBars --type bool true
+    $DRY_RUN_CMD ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$KLASSYRC" --group Windeco --key DrawTitleBarSeparator --type bool false
+
     if [ -z "$DRY_RUN_CMD" ]; then
       ${pkgs.kdePackages.qttools}/bin/qdbus org.kde.KWin /KWin org.kde.KWin.reconfigure || true
     fi

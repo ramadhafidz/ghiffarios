@@ -30,7 +30,7 @@
       tree = "eza --tree --icons";
       cat = "bat";
       lg = "lazygit";
-      update = "sudo nixos-rebuild switch --flake ~/Workspace/github/ghiffarios#ghiffari-workstation";
+      update = "sudo nixos-rebuild switch --flake ~/Workspace/personal/ghiffarios#ghiffari-workstation";
       g = "git";
       gco = "git checkout";
       gbr = "git branch";

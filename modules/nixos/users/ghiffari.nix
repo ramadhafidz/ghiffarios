@@ -5,6 +5,7 @@
         isNormalUser = true;
         description = "Hafidz Ramadhan Ghiffari";
         extraGroups = [
+            "gamemode"
             "networkmanager"
             "wheel"
         ];

@@ -18,11 +18,15 @@ let
         inherit sha256;
       };
 
-      nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+      nativeBuildInputs = [
+        pkgs.autoPatchelfHook
+        pkgs.makeWrapper
+      ];
 
       buildInputs = with pkgs; [
         stdenv.cc.cc.lib
         libGL
+        vulkan-loader
         libxkbcommon
         wayland
         libx11
@@ -30,6 +34,7 @@ let
         libxi
         libxrandr
         alsa-lib
+        dbus
       ];
 
       sourceRoot = ".";
@@ -42,6 +47,15 @@ let
         cp -r bin share $out/
 
         runHook postInstall
+      '';
+
+      postFixup = ''
+        for bin in $out/bin/*; do
+          if [ -f "$bin" ] && [ -x "$bin" ]; then
+            wrapProgram "$bin" \
+              --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:${lib.makeLibraryPath buildInputs}"
+          fi
+        done
       '';
 
       meta = {

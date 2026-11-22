@@ -7,6 +7,9 @@
   networking.networkmanager = {
     enable = true;
     dns = "systemd-resolved";
+    plugins = with pkgs; [
+      networkmanager-openvpn
+    ];
     wifi = {
       powersave = false;
       macAddress = "permanent";
@@ -100,10 +103,13 @@
   };
 
   # ---------------------------------------------------------
-  # Anti-DPI Service (SpoofDPI)
+  # Anti-DPI Service (SpoofDPI) & VPN Tools
   # Safe user-space DPI evasion on 127.0.0.1:8088
   # ---------------------------------------------------------
-  environment.systemPackages = [ pkgs.spoofdpi ];
+  environment.systemPackages = [
+    pkgs.spoofdpi
+    pkgs.openvpn
+  ];
 
   systemd.services.spoofdpi = {
     description = "SpoofDPI Anti-Censorship Proxy Service";

@@ -1,11 +1,11 @@
 { pkgs, ... }:
 
 let
-  version = "19.0.1";
+  version = "19.1.0";
 
   rawBin = pkgs.fetchurl {
     url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-x64";
-    hash = "sha256-gKaSxa25xxEkuxHne9fts8+Pu6tpgNsyBty2pMspBbU=";
+    hash = "sha256-vitFxDe2I+FcKbH4yYqsuEL5IRgZZFS16e7YhDWemgE=";
   };
 
   ompBin = pkgs.runCommand "omp-bin" { } ''

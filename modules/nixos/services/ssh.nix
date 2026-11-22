@@ -4,9 +4,10 @@
   services.openssh = {
     enable = true;
     ports = [ 22 ];
-    openFirewall = true;
+    openFirewall = false;
     settings = {
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
     };
   };

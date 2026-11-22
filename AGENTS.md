@@ -144,3 +144,13 @@ Update documentation when changes affect:
 - Important operational decisions.
 
 Keep documentation concise, accurate, and consistent with the actual implementation.
+
+## 12. Workspace Structure & Project Creation
+
+All user projects reside in `/home/ghiffari/Workspace/` categorized into:
+- `personal/`: Proyek pribadi / eksperimen / iseng, termasuk repositori `ghiffarios`.
+- `github/`: Proyek open-source orang lain yang di-clone.
+- `study/`: Tugas kuliah dan akademik.
+- `work/`: Pekerjaan profesional / freelance / proyek kantor.
+
+**Mandatory Rule**: Whenever the user asks or plans to create a new project, **ALWAYS ask the user first** which category the project belongs to (`personal`, `github`, `study`, or `work`), unless explicitly stated by the user.

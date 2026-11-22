@@ -36,6 +36,14 @@ Hard rules derived from `AGENTS.md`.
 - Never confuse `specialArgs` vs `extraSpecialArgs` between NixOS and Home Manager
 - Always validate with `nix flake check --no-build` before declaring done
 
+## Workspace Structure & Project Creation
+- Workspace path: `/home/ghiffari/Workspace/`
+  - `personal/`: Proyek pribadi / iseng / eksperimen
+  - `github/`: Proyek clone open-source + `ghiffarios`
+  - `study/`: Tugas kuliah & materi akademik
+  - `work/`: Pekerjaan profesional / freelance
+- **Rule**: Whenever the user asks or plans to create a new project, ALWAYS ask the user first which category the project belongs to (`personal`, `github`, `study`, or `work`), unless explicitly stated.
+
 ## Before declaring done
 1. Inspect the final diff
 2. Run the narrowest non-destructive check that exercises the change

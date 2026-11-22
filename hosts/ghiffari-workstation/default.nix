@@ -10,6 +10,7 @@
         ../../modules/nixos/security
         ../../modules/nixos/services
         ../../modules/nixos/users/ghiffari.nix
+        ../../modules/nixos/users/muse.nix
         ../../modules/nixos/users/shell.nix
 
         ../../modules/gaming/system-libs.nix
