@@ -9,8 +9,8 @@ Conventions for gaming performance, overlays, and tools on GhiffariOS.
 
 ## Architecture
 
-- **System Module**: `modules/gaming/default.nix` (imports Steam, GameMode, MangoHud, GPU Screen Recorder).
-- **Home Manager Configuration**: `home/ghiffari/modules/programs/mangohud.nix` and `home/ghiffari/modules/desktop/media.nix`.
+- **System Modules**: `modules/nixos/gaming/` (Steam system libraries, GameMode, performance tuning, GPU Screen Recorder).
+- **Home Manager Modules**: `home/ghiffari/modules/gaming/` (Steam/Heroic user packages, MangoHud).
 
 ## Core Guidelines
 

@@ -1,6 +1,11 @@
-{ ... }:
+{ config, lib, ... }:
 
 {
+    imports = [
+        ./nix-ld.nix
+        ./snapshots.nix
+    ];
+
     time.timeZone = "Asia/Jakarta";
     i18n.defaultLocale = "en_US.UTF-8";
 
@@ -12,12 +17,20 @@
         "flakes"
     ];
 
+    # Batasi jumlah entri boot di /boot agar partisi EFI tidak penuh
+    boot.loader.systemd-boot.configurationLimit = lib.mkDefault 10;
+
     # Otomatisasi pembersihan storage & deduplikasi file di /nix/store
     nix.gc = {
         automatic = true;
         dates = "weekly";
         options = "--delete-older-than 7d";
     };
+
+    # Pertahankan maksimal 10 generasi sistem terbaru sebelum nix-gc berjalan
+    systemd.services.nix-gc.preStart = ''
+        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +10
+    '';
 
     nix.optimise.automatic = true;
 

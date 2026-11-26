@@ -21,15 +21,20 @@ Configured declaratively in `modules/nixos/core/default.nix`:
    - `services.btrfs.autoScrub.fileSystems = [ "/" ]`
    - Verifies data and metadata checksums on Btrfs subvolumes (`@`, `@home`, `@nix`).
 
-3. **Nix Garbage Collection (`nix.gc`)**:
+3. **Nix Garbage Collection & Generation Limits (`nix.gc` & `systemd-boot`)**:
    - `nix.gc.automatic = true`
    - `nix.gc.dates = "weekly"`
    - `nix.gc.options = "--delete-older-than 7d"`
+   - `systemd.services.nix-gc.preStart`: prunes system profile generations to keep at most 10 (`--delete-generations +10`).
+   - `boot.loader.systemd-boot.configurationLimit = lib.mkDefault 10`: caps `/boot` EFI entries.
 
 4. **Nix Store Deduplication (`nix.optimise`)**:
    - `nix.optimise.automatic = true`
-   - `nix.optimise.dates = [ "weekly" ]`
    - Hardlinks duplicate files in `/nix/store` to reclaim disk space.
+
+5. **Btrfs Automatic Snapshots (`modules/nixos/core/snapshots.nix`)**:
+   - `services.snapper` configured for `home` (`/home`) with hourly snapshots and retention limits (`HOURLY = 5`, `DAILY = 7`, `WEEKLY = 4`, `MONTHLY = 3`).
+   - Inspect snapshots with `snapper -c home list`.
 
 ## Manual Maintenance Commands
 

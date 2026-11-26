@@ -42,7 +42,7 @@ in
         $DRY_RUN_CMD ${kwriteconfig} --file "$layout" --group Containments --group 1 --group General --key dockStyle 1
         $DRY_RUN_CMD ${kwriteconfig} --file "$layout" --group Containments --group 1 --group General --key iconSize 42
         $DRY_RUN_CMD ${kwriteconfig} --file "$layout" --group Containments --group 1 --group General --key zoomLevel 14
-        $DRY_RUN_CMD ${kwriteconfig} --file "$layout" --group Containments --group 1 --group Applets --group 2 --group Configuration --group General --key launchers59 "preferred://browser,preferred://filemanager,applications:org.kde.konsole.desktop,applications:systemsettings.desktop"
+        $DRY_RUN_CMD ${kwriteconfig} --file "$layout" --group Containments --group 1 --group Applets --group 2 --group Configuration --group General --key launchers59 "preferred://browser,preferred://filemanager,applications:kitty.desktop,applications:systemsettings.desktop"
       fi
     done
   '';

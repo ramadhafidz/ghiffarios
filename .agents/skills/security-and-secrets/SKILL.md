@@ -36,12 +36,14 @@ Conventions for credentials, SSH agent, Git commit signing, and firewall configu
 
 ## Network & Firewall Boundaries
 
-1. **OpenSSH Daemon**:
+1. **OpenSSH Daemon & Fail2Ban**:
    - Managed in `modules/nixos/services/ssh.nix`.
-   - `services.openssh.settings.PasswordAuthentication = false` (key-based auth only).
-   - `services.openssh.settings.KbdInteractiveAuthentication = false`.
-   - `networking.firewall.allowedTCPPorts = [ 22 ]`.
+   - `services.openssh.openFirewall = false` (VPN-only access via NetBird/Tailscale interfaces).
+   - `PasswordAuthentication = false`, `KbdInteractiveAuthentication = false`, `PermitRootLogin = "no"`, `AllowUsers = [ "ghiffari" "muse" ]`, `MaxAuthTries = 3`.
+   - `services.fail2ban.enable = true` for brute-force protection.
 
-2. **Firewall Policy**:
-   - Default: All incoming ports blocked unless explicitly declared.
+2. **Firewall, Sudo & Sysctl Policy**:
+   - Managed in `modules/nixos/networking/default.nix` and `modules/nixos/security/default.nix`.
+   - Default: All incoming ports blocked unless explicitly declared (`checkReversePath = "loose"` for VPN compatibility).
+   - `security.polkit.enable = true` and `security.sudo` (`wheelNeedsPassword = true`, `execWheelOnly = true`).
    - Any opened port must be documented in module configuration with its justification.

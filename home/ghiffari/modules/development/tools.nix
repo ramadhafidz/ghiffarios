@@ -174,6 +174,7 @@ in
 
     # Base light compilers for quick scripting / scratchpads
     python3
+    uv
     gcc
     gnumake
 

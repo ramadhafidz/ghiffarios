@@ -73,6 +73,21 @@
     "net.core.wmem_max" = 16777216;
     "net.ipv4.tcp_rmem" = "4096 87380 16777216";
     "net.ipv4.tcp_wmem" = "4096 65536 16777216";
+
+    # Network stack hardening
+    "net.ipv4.tcp_syncookies" = 1;
+    "net.ipv4.conf.all.accept_redirects" = 0;
+    "net.ipv4.conf.default.accept_redirects" = 0;
+    "net.ipv6.conf.all.accept_redirects" = 0;
+    "net.ipv6.conf.default.accept_redirects" = 0;
+    "net.ipv4.conf.all.send_redirects" = 0;
+    "net.ipv4.conf.default.send_redirects" = 0;
+    "net.ipv4.conf.all.accept_source_route" = 0;
+    "net.ipv4.conf.default.accept_source_route" = 0;
+    "net.ipv6.conf.all.accept_source_route" = 0;
+    "net.ipv6.conf.default.accept_source_route" = 0;
+    "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
+    "net.ipv4.icmp_ignore_bogus_error_responses" = 1;
   };
 
   # ---------------------------------------------------------
@@ -93,6 +108,8 @@
   # ---------------------------------------------------------
   networking.firewall = {
     enable = true;
+    # Loose reverse-path filtering avoids dropping asymmetric VPN mesh traffic (Tailscale/NetBird)
+    checkReversePath = "loose";
     # Common local dev web testing ports (accessible from home LAN)
     allowedTCPPorts = [
       3000

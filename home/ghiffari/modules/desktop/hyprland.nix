@@ -3,6 +3,9 @@
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    # Portals are already managed system-wide in modules/nixos/desktop/default.nix;
+    # keeping HM's portal enabled overrides NIX_XDG_DESKTOP_PORTAL_DIR with only hyprland.portal.
+    portalPackage = null;
     settings = {
       # Monitor setup (auto detected)
       monitor = [

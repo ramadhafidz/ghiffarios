@@ -13,13 +13,13 @@
         ../../modules/nixos/users/muse.nix
         ../../modules/nixos/users/shell.nix
 
-        ../../modules/gaming/system-libs.nix
-        ../../modules/gaming/system.nix
+        ../../modules/nixos/gaming
         ./hardware/nvidia.nix
         ./hardware/intel-fallback.nix
         ./hardware/udev.nix
         ./hardware/bluetooth.nix
         ./hardware/controllers.nix
+        ./hardware/storage.nix
     ];
 
     boot.loader.systemd-boot.enable = true;

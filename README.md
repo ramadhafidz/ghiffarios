@@ -54,17 +54,28 @@ ghiffarios/
 │       ├── default.nix
 │       ├── hardware-configuration.nix
 │       └── hardware/
-│           ├── nvidia.nix
+│           ├── bluetooth.nix
+│           ├── controllers.nix
 │           ├── intel-fallback.nix
+│           ├── nvidia.nix
+│           ├── storage.nix
 │           └── udev.nix
 │
 ├── modules/
 │   └── nixos/
 │       ├── core/
-│       │   └── default.nix
+│       │   ├── default.nix
+│       │   ├── nix-ld.nix
+│       │   └── snapshots.nix
 │       ├── desktop/
 │       │   └── default.nix
+│       ├── gaming/
+│       │   └── default.nix
+│       ├── networking/
+│       │   └── default.nix
 │       ├── security/
+│       │   └── default.nix
+│       ├── services/
 │       │   └── default.nix
 │       └── users/
 │           └── ghiffari.nix
@@ -74,6 +85,10 @@ ghiffarios/
         ├── default.nix
         └── modules/
             ├── desktop/
+            │   └── default.nix
+            ├── development/
+            │   └── default.nix
+            ├── gaming/
             │   └── default.nix
             └── programs/
                 └── default.nix
@@ -174,6 +189,12 @@ Run commands from the repository root.
 
 ```bash
 nix eval .#nixosConfigurations.ghiffari-workstation.config.system.build.toplevel.drvPath
+```
+
+### Format Nix files
+
+```bash
+nix fmt
 ```
 
 ### Check the Flake
