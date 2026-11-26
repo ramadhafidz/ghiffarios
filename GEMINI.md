@@ -31,3 +31,5 @@ before modifying that area; they encode validated project conventions:
 - `system-maintenance` — Procedures for SSD fstrim, Btrfs scrub, Nix store garbage collection, and deduplication
 - `security-and-secrets` — Conventions for 1Password integration, SSH agent, Git commit signing, and firewall rules
 - `system-validation` — Non-activating validation and activation boundaries for NixOS changes
+- `custom-packaging` — Conventions for writing, wrapping, patching, and updating custom Nix derivations
+- `networking-and-services` — Conventions for NetworkManager, DNS-over-TLS, TCP BBR, VPN meshes, and system services
