@@ -8,7 +8,6 @@
     vimAlias = true;
 
     plugins = with pkgs.vimPlugins; [
-      catppuccin-nvim
       plenary-nvim
       telescope-nvim
       oil-nvim

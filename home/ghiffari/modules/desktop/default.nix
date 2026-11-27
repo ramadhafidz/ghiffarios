@@ -40,6 +40,8 @@ let
   };
 in
 {
+  stylix.targets.qt.enable = false;
+
   imports = [
     ./konsole.nix
     ./kitty.nix

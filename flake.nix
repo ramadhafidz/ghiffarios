@@ -20,6 +20,16 @@
             url = "github:ruizhi-lab/latte-dock-ng";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        sops-nix = {
+            url = "github:Mic92/sops-nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        stylix = {
+            url = "github:nix-community/stylix/release-26.05";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = inputs@{ self, nixpkgs, home-manager, ... }:
@@ -42,6 +52,8 @@
                         host
 
                         inputs.latte-dock-ng.nixosModules.default
+                        inputs.sops-nix.nixosModules.sops
+                        inputs.stylix.nixosModules.stylix
 
                         home-manager.nixosModules.home-manager
 

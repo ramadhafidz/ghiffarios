@@ -4,6 +4,10 @@ let
   betterBlurDx = pkgs.kdePackages.callPackage ./packages/kwin-effects-better-blur-dx.nix { };
 in
 {
+    imports = [
+        ./stylix.nix
+    ];
+
     services.xserver.enable = true;
 
     services.displayManager.sddm.enable = true;

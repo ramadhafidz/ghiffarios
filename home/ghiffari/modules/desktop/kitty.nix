@@ -1,10 +1,12 @@
 { lib, pkgs, ... }:
 
 {
+  stylix.targets.kitty.enable = false;
+
   programs.kitty = {
     enable = true;
     font = {
-      name = "Hurmit Nerd Font Mono";
+      name = "Agave Nerd Font Mono";
       size = 10;
     };
     settings = {

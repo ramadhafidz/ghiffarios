@@ -1,19 +1,3 @@
-require("catppuccin").setup({
-    flavour = "mocha",
-    transparent_background = false,
-    integrations = {
-        cmp = true,
-        gitsigns = true,
-        treesitter = true,
-        telescope = {
-            enabled = true,
-        },
-        which_key = true,
-    },
-})
-
-vim.cmd.colorscheme("catppuccin")
-
 require("telescope").setup({
     defaults = {
         file_ignore_patterns = {
@@ -92,7 +76,7 @@ cmp.setup({
 
 require("lualine").setup({
     options = {
-        theme = "catppuccin",
+        theme = "auto",
         globalstatus = true,
         section_separators = "",
         component_separators = "",

@@ -2,6 +2,7 @@
 
 {
     imports = [
+        ./nh.nix
         ./nix-ld.nix
         ./snapshots.nix
     ];

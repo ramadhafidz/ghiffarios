@@ -1,6 +1,10 @@
 { ... }:
 
 {
+  imports = [
+    ./sops.nix
+  ];
+
   # ---------------------------------------------------------
   # 1Password & Authentication
   # ---------------------------------------------------------
@@ -37,7 +41,5 @@
   # Declarative Secrets Note
   # ---------------------------------------------------------
   # Interactive and user-level secrets use 1Password (`op read` and ~/.1password/agent.sock).
-  # If future systemd services require declarative system-level secrets (e.g., API tokens or
-  # VPN pre-shared keys), add `sops-nix` or `agenix` as a flake input (requires user approval
-  # before modifying `flake.nix` / `flake.lock`).
+  # System-level declarative secrets use `sops-nix` (configured in `./sops.nix`).
 }
