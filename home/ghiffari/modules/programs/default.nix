@@ -7,8 +7,8 @@
         ./artcraft.nix
         ./ani-cli-rs
         ./wibu-cli
-        ./harv
         ./lichii
+        ./ytmusic-tui
     ];
 
     home.packages = with pkgs; [
@@ -17,8 +17,14 @@
         vesktop
         telegram-desktop
         vscodium
+        pear-desktop
+        scrcpy
+        android-tools
         gpu-screen-recorder-gtk
         unrar
         p7zip
+        sigil
+        pandoc
+        poppler-utils
     ];
 }
