@@ -70,8 +70,8 @@ let
   artcraftLauncher = mkCraftApp {
     pname = "artcraft-launcher";
     repoName = "craft-launcher";
-    version = "0.19.2";
-    sha256 = "39a9aeb77f85ab06d65540b194f1582ec8c26529f7e10a8c9d6c07ff2180b66d";
+    version = "0.20.4";
+    sha256 = "b647764a514b9f3bb7eccd6db3938534e9a293a044df086935261d765143aa65";
     description = "Official ArtCraft Launcher & updater for the Craft app suite";
   };
 
@@ -91,22 +91,22 @@ let
 
   lightcraft = mkCraftApp {
     pname = "lightcraft";
-    version = "0.21.1";
-    sha256 = "b123de16915809a79e64ba4ee3aee9e1cded6ef23b737c06f81cdc7e2f286d62";
+    version = "0.22.0";
+    sha256 = "103b3178047be768d29f88616308604a3474c305575bd42f922103939f15246c";
     description = "RAW photo development and color grading editor (Lightroom alternative)";
   };
 
   effectcraft = mkCraftApp {
     pname = "effectcraft";
-    version = "0.24.1";
-    sha256 = "5ce0393690144227fa9186e82308ad638a6ef6d9f976c996e6d03b5b51b65a7b";
+    version = "0.25.1";
+    sha256 = "6f29ff7e0359909fe1dbf6fd3cfd8430a0362349b612c5eb2cfc8fee7b9e2760";
     description = "Motion graphics and visual effects compositing (After Effects alternative)";
   };
 
   wordcraft = mkCraftApp {
     pname = "wordcraft";
-    version = "0.18.1";
-    sha256 = "312a057d46dd80597c12dccfd1097ce25edea40baaaeb50bcb6f01ac1aebadb5";
+    version = "0.19.1";
+    sha256 = "ec8d8cc2b9204ac03d1380cec910defdf2e8850d93e9b87d6184eafef61968b4";
     description = "Document layout and rich text editor (Word alternative)";
   };
 
@@ -123,6 +123,20 @@ let
     sha256 = "83ec0730c9117f399122b315c63ed4c3a8d31ac55bddd74cb8b33cd2f76ef704";
     description = "AI Agentic software and game prototyping & reverse-engineering tool";
   };
+
+  figcraft = mkCraftApp {
+    pname = "figcraft";
+    version = "0.18.1";
+    sha256 = "8276d2ac55c6f77f7af3a411a9b00415d3feb0b59607a54523311340e653fc19";
+    description = "UI/UX design and prototyping editor (Figma alternative)";
+  };
+
+  filmcraft = mkCraftApp {
+    pname = "filmcraft";
+    version = "0.20.1";
+    sha256 = "3e4fea3cb8d473e68f189a0a8792ba46160fab507adab3ab8920073fd41f24fa";
+    description = "Non-linear video editor (Premiere Pro / DaVinci Resolve alternative)";
+  };
 in
 {
   home.packages = [
@@ -134,5 +148,7 @@ in
     wordcraft
     gridcraft
     craftAnything
+    figcraft
+    filmcraft
   ];
 }
