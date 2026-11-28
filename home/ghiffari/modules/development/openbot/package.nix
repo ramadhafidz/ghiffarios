@@ -24,10 +24,12 @@ appimageTools.wrapType2 {
     if [ -f "${appimageContents}/openbot.desktop" ]; then
       install -Dm644 "${appimageContents}/openbot.desktop" "$out/share/applications/${pname}.desktop"
       substituteInPlace "$out/share/applications/${pname}.desktop" \
-        --replace-fail "Exec=AppRun" "Exec=${pname}"
+        --replace-fail "Exec=AppRun" "Exec=${pname}" \
+        --replace-fail "Icon=openbot" "Icon=$out/share/pixmaps/${pname}.png"
     fi
-    if [ -d "${appimageContents}/usr/share/icons" ]; then
-      cp -r "${appimageContents}/usr/share/icons" "$out/share/"
+    if [ -f "${appimageContents}/openbot.png" ]; then
+      install -Dm644 "${appimageContents}/openbot.png" "$out/share/icons/hicolor/512x512/apps/${pname}.png"
+      install -Dm644 "${appimageContents}/openbot.png" "$out/share/pixmaps/${pname}.png"
     fi
   '';
 

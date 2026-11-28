@@ -10,5 +10,6 @@
     ./agy
     ./omp
     ./claude-code
+    ./openbot
   ];
 }
