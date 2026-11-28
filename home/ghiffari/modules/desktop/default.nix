@@ -41,6 +41,7 @@ let
 in
 {
   stylix.targets.qt.enable = false;
+  gtk.gtk2.force = true;
 
   imports = [
     ./konsole.nix

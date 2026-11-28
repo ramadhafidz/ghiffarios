@@ -6,7 +6,7 @@
   programs.kitty = {
     enable = true;
     font = {
-      name = "Agave Nerd Font Mono";
+      name = "Hurmit Nerd Font Mono";
       size = 10;
     };
     settings = {
