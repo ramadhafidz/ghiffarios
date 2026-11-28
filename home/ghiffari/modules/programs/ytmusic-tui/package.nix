@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   makeWrapper,
+  git,
   mpv,
   openssl,
   yt-dlp,
@@ -20,11 +21,12 @@ rustPlatform.buildRustPackage rec {
     hash = "sha256-4GQWj2S4yUOpPWHQGrRDX/ES/XKA8wFIwmea0+kT07w=";
   };
 
-  cargoHash = lib.fakeHash;
+  cargoHash = "sha256-EycShK6s3MHyScBN3ar49I6KEYku2Y+COWTQ4ZNFzJc=";
 
   nativeBuildInputs = [
     pkg-config
     makeWrapper
+    git
   ];
 
   buildInputs = [
