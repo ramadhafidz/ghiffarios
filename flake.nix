@@ -30,6 +30,10 @@
             url = "github:nix-community/stylix/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        # Upstream Recompia flake pins nixos-unstable in its own flake.lock
+        # (e.g. .NET 10 harness & npm/cargo deps), so do not override nixpkgs.
+        recompia.url = "github:Dittobyte/Recompia";
     };
 
     outputs = inputs@{ self, nixpkgs, home-manager, ... }:

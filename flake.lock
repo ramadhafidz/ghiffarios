@@ -215,6 +215,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -240,12 +256,31 @@
         "type": "github"
       }
     },
+    "recompia": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1795924768,
+        "narHash": "sha256-knHwx27aBAkhmyUGa7UeH9pK2O2p49zaO8IBQcMY/4E=",
+        "owner": "Dittobyte",
+        "repo": "Recompia",
+        "rev": "a54daeaead90be111f8b893d1253beca2e55b3b9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Dittobyte",
+        "repo": "Recompia",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "dwproton": "dwproton",
         "home-manager": "home-manager",
         "latte-dock-ng": "latte-dock-ng",
         "nixpkgs": "nixpkgs",
+        "recompia": "recompia",
         "sops-nix": "sops-nix",
         "stylix": "stylix"
       }
