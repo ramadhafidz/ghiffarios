@@ -48,6 +48,7 @@ in
     ./kitty.nix
     ./blur.nix
     ./animations.nix
+    ./global-theme.nix
     ./dock.nix
     ./quickshell.nix
     ./hyprland.nix
