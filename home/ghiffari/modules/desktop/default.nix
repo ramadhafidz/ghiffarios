@@ -50,8 +50,7 @@ in
     ./animations.nix
     ./global-theme.nix
     ./dock.nix
-    ./quickshell.nix
-    ./hyprland.nix
+    ./niri.nix
   ];
 
   home.packages = with pkgs; [
