@@ -84,6 +84,10 @@
                 };
             };
 
+            devShells.x86_64-linux.reversing = import ./shells/reversing.nix {
+                pkgs = nixpkgs.legacyPackages.x86_64-linux;
+            };
+
             formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
         };
 }
