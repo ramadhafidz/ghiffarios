@@ -9,6 +9,8 @@
         ./wibu-cli
         ./lichii
         ./ytmusic-tui
+        ./zen-browser
+        ./obs.nix
         ./ssh.nix
     ];
 
