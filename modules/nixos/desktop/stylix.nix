@@ -51,8 +51,8 @@
     };
 
     cursor = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Classic";
+      package = pkgs.kdePackages.breeze;
+      name = "Breeze_Light";
       size = 24;
     };
   };
