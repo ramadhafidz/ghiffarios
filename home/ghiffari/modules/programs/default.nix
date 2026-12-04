@@ -9,6 +9,7 @@
         ./wibu-cli
         ./lichii
         ./ytmusic-tui
+        ./zen-browser
     ];
 
     home.packages = with pkgs; [
