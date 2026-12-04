@@ -9,6 +9,7 @@
         ./wibu-cli
         ./lichii
         ./ytmusic-tui
+        ./ssh.nix
     ];
 
     home.packages = with pkgs; [
