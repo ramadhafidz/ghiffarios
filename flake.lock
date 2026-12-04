@@ -261,11 +261,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795924768,
-        "narHash": "sha256-knHwx27aBAkhmyUGa7UeH9pK2O2p49zaO8IBQcMY/4E=",
+        "lastModified": 1796317563,
+        "narHash": "sha256-b/T0q8XpWIx85qg8twXEzbq5Qz3JY3aEHP8/nKUQ/fQ=",
         "owner": "Dittobyte",
         "repo": "Recompia",
-        "rev": "a54daeaead90be111f8b893d1253beca2e55b3b9",
+        "rev": "8046c40f60fb8f662055b1d012004798492e7bb5",
         "type": "github"
       },
       "original": {
