@@ -11,5 +11,6 @@
     ./omp
     ./claude-code
     ./openbot
+    ./reversing.nix
   ];
 }
