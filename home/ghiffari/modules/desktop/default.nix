@@ -14,8 +14,7 @@
     ./global-theme.nix
     ./dock.nix
     ./fonts.nix
-    ./quickshell.nix
-    ./hyprland.nix
+    ./niri.nix
   ];
 
   home.packages = with pkgs; [
