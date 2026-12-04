@@ -10,6 +10,7 @@
         ./lichii
         ./ytmusic-tui
         ./zen-browser
+        ./obs.nix
     ];
 
     home.packages = with pkgs; [
