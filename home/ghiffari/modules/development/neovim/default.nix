@@ -42,12 +42,14 @@
       gitsigns-nvim
       nvim-autopairs
       comment-nvim
+      vim-wakatime
     ];
 
     extraPackages = with pkgs; [
       ripgrep
       fd
       fzf
+      wakatime-cli
       nil
       nixfmt
       lua-language-server

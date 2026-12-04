@@ -105,3 +105,7 @@ require("gitsigns").setup()
 require("nvim-autopairs").setup()
 
 require("Comment").setup()
+
+-- Isolate Neovim's WakaTime config from ~/.wakatime.cfg used by other tools
+local xdg_config = vim.env.XDG_CONFIG_HOME or (vim.env.HOME .. "/.config")
+vim.env.WAKATIME_HOME = xdg_config .. "/wakatime-nvim"
