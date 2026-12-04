@@ -1,7 +1,9 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
+    inputs.sops-nix.homeManagerModules.sops
+
     ./modules/gaming
     ./modules/desktop
     ./modules/programs

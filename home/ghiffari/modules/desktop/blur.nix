@@ -27,14 +27,11 @@ org.kde.konsole
 kitty
 kate
 systemsettings
-quickshell
-org.quickshell
 /.*dolphin.*/
 /.*konsole.*/
 /.*kitty.*/
 /.*kate.*/
-/.*systemsettings.*/
-/.*quickshell.*/"
+/.*systemsettings.*/"
 
     # Round the window shape itself, not just the blur region behind it, so a
     # translucent client (Konsole) does not show square content corners inside
