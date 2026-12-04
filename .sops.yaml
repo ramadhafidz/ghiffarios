@@ -1,0 +1,7 @@
+keys:
+  - &ghiffari age1cf2cwjzmkl807rawmq2flarkp7phyzgllff44na3wdsukdyg2gjsaql5md
+creation_rules:
+  - path_regex: ^secrets/[^/]+\.sops\.yaml$
+    key_groups:
+      - age:
+          - *ghiffari
