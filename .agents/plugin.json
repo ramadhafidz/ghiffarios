@@ -2,6 +2,6 @@
   "name": "ghiffarios",
   "displayName": "GhiffariOS",
   "version": "1.0.0",
-  "description": "NixOS, Home Manager, and KDE Plasma skills, rules, and subagents for GhiffariOS.",
+  "description": "NixOS, Home Manager, KDE Plasma 6, and Niri skills, rules, and subagents for GhiffariOS.",
   "author": "ghiffari"
 }

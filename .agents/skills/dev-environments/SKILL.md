@@ -33,9 +33,8 @@ Conventions for development tooling and reproducible project environments on Ghi
 
 3. **Project Scaffolding (`nix-dev-init`)**:
    - Quick generator script for `flake.nix` + `.envrc`:
-     - Run `nix-dev-init [rust|go|python|node|cpp|general]` inside an empty project folder.
-     - Automatically creates `.envrc` (`use flake`), `.gitignore` entry for `.direnv`, and a flake template.
-     - Run `direnv allow` to activate.
+     - Run `nix-dev-init [node|rust|dotnet|cpp|python]` inside an empty project folder.
+     - Creates `flake.nix` and `.envrc` (`use flake`), then runs `direnv allow` if `direnv` is available.
 
 4. **Direnv Workflow**:
    - Create `.envrc` with:

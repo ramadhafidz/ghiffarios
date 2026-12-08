@@ -8,7 +8,7 @@ description: Repository layering, module boundaries, and where configuration bel
 Layers:
 - `flake.nix` — inputs, outputs, host registration. No machine-specific hardware settings here.
 - `hosts/` — machine-specific entry points composing system modules and hardware config. Known host: `ghiffari-workstation`.
-- `modules/nixos/` — reusable system-level modules organized by responsibility (core, desktop, hardware, security, users, services).
+- `modules/nixos/` — reusable system-level modules organized by responsibility (`core`, `desktop`, `gaming`, `networking`, `security`, `services`, `users`).
 - `home/` — Home Manager user configuration (`home/ghiffari/`).
 
 Decision rule: shared behavior → `modules/nixos/`; genuinely host-specific → `hosts/<host>/`; user apps and preferences → `home/`.

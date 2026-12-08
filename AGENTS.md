@@ -19,7 +19,7 @@ This repository is the source of truth for GhiffariOS configuration.
 All agents working in this repository must:
 
 1. Read this file before starting work.
-2. Read the relevant skill in `.omp/skills/` before modifying related areas.
+2. Read the relevant skill in `.agents/skills/` before modifying related areas.
 3. Inspect the current repository structure and existing implementation.
 4. Prefer small, focused, reversible changes.
 5. Follow existing project conventions unless there is a documented reason to improve them.
@@ -31,16 +31,19 @@ All agents working in this repository must:
 
 Follow these architectural boundaries:
 
-- `flake.nix`: project inputs, outputs, and host registration.
-- `flake.lock`: pinned dependency versions.
-- `hosts/`: machine-specific NixOS configuration.
-- `modules/nixos/`: reusable system-level modules.
-- `home/`: Home Manager user configuration.
-- `README.md`: project overview, setup, and documentation.
+- `flake.nix`: project inputs, outputs, `devShells`, and host registration.
+- `flake.lock`: pinned dependency versions (including local `niri-dots` snapshot).
+- `hosts/`: machine-specific NixOS configuration (`hosts/ghiffari-workstation/`).
+- `modules/nixos/`: reusable system-level modules (`core/`, `desktop/`, `gaming/`, `networking/`, `security/`, `services/`, `users/`).
+- `home/`: Home Manager user configuration (`home/ghiffari/`).
+- `shells/`: standalone Nix dev shells (e.g., `shells/reversing.nix`).
+- `secrets/` & `.sops.yaml`: age-encrypted `sops-nix` secrets.
+- `Docs/` & `README.md`: project architecture, workstation specs, desktop/apps, and maintenance docs.
+- `.agents/`: project rules, skills, and subagent definitions.
 
 Host-specific hardware configuration belongs under the relevant host directory.
 
-See `.omp/skills/ghiffarios-architecture/SKILL.md` for details.
+See `.agents/skills/ghiffarios-architecture/SKILL.md` for details.
 
 ## 4. NixOS Development Rules
 
@@ -48,12 +51,13 @@ See `.omp/skills/ghiffarios-architecture/SKILL.md` for details.
 - Prefer reusable modules for functionality shared across hosts.
 - Keep host-specific settings inside the relevant host.
 - Avoid unnecessary duplication.
-- Preserve the existing flake architecture.
+- Preserve the existing flake architecture (`specialArgs` for NixOS, `extraSpecialArgs` for Home Manager).
 - Do not introduce new dependencies without explaining their purpose.
 - Never modify `flake.lock` casually.
+- When `niri-dots` (`/home/ghiffari/Workspace/personal/niri-dots`) changes, run `nix flake lock --update-input niri-dots` from the `ghiffarios` root and re-evaluate affected options before building or switching.
 - Do not use imperative system modifications when a declarative solution is appropriate.
 
-See `.omp/skills/nixos-module-management/SKILL.md`.
+See `.agents/skills/nixos-module-management/SKILL.md`.
 
 ## 5. Hardware Management
 
@@ -64,16 +68,17 @@ See `.omp/skills/nixos-module-management/SKILL.md`.
 - Preserve `hosts/ghiffari-workstation/hardware-configuration.nix.local`.
 - Do not overwrite, delete, rename, or stage that local file.
 
-See `.omp/skills/hardware-management/SKILL.md`.
+See `.agents/skills/hardware-management/SKILL.md`.
 
-## 6. Home Manager
+## 6. Home Manager & Dual-Session Desktop
 
 - Keep user-level applications and preferences in Home Manager.
 - Avoid placing user-only configuration in NixOS system modules.
 - Keep reusable Home Manager modules organized by responsibility.
 - Do not assume every application belongs in the system package list.
+- Dual-session boundary (KDE Plasma 6 + Niri): keep Niri-specific shell (`niriDots.fullShell` from `niri-dots`), `niri/config.kdl`, and `niri-mimeapps.list` separate from Plasma-specific settings (`dock.nix`, `blur.nix`, `animations.nix`, `global-theme.nix`), while sharing cross-session apps and unifying Secret Service on `gnome-keyring` (`modules/nixos/desktop/default.nix` and `home/ghiffari/modules/desktop/keyring.nix`).
 
-See `.omp/skills/app-installation/SKILL.md`.
+See `.agents/skills/app-installation/SKILL.md` and `.agents/skills/kde-ricing/SKILL.md`.
 
 ## 7. Git Workflow
 
@@ -85,7 +90,7 @@ See `.omp/skills/app-installation/SKILL.md`.
 - Preserve unrelated user changes.
 - Never discard uncommitted work.
 
-See `.omp/RULES.md` and the global git-workflow skill.
+See `.agents/rules/RULES.md` and the global git-workflow skill.
 
 ## 8. Safety and Approval Boundaries
 
@@ -105,7 +110,7 @@ Agents may inspect files, propose changes, edit project files, and run non-destr
 
 Never expose API keys, passwords, tokens, or other credentials in logs, diffs, documentation, or generated Nix files.
 
-See `.omp/RULES.md` and `.omp/skills/system-validation/SKILL.md`.
+See `.agents/rules/RULES.md` and `.agents/skills/system-validation/SKILL.md`.
 
 ## 9. Validation
 
@@ -121,15 +126,15 @@ A successful syntax check does not guarantee a successful system activation.
 
 ## 10. Agent Collaboration
 
-Use the global OMP agents and skills when appropriate.
+Use the project subagents in `.agents/agents/` and skills in `.agents/skills/` when appropriate:
 
-Project-specific responsibilities:
-
-- Architect: repository structure and architectural decisions.
-- Developer: implementation and refactoring.
-- DevOps: tooling, automation, and operational workflows.
-- NixOS Specialist: NixOS, flakes, modules, hardware, and Home Manager.
-- Reviewer: correctness, maintainability, safety, and regression review.
+- `nix-architect`: repository structure, module boundaries, and architectural decisions.
+- `nix-implementer`: writing and refactoring NixOS and Home Manager configuration.
+- `desktop-specialist`: KDE Plasma 6 and Niri desktop environment configuration (system and user level).
+- `app-integrator`: adding applications at the correct scope (system vs user level).
+- `gaming-specialist`: gaming optimization, Proton/Wine, MangoHud, GameMode, and controllers.
+- `security-specialist`: security hardening, SSH, 1Password, `sops-nix`, polkit, and secrets.
+- `reviewer`: correctness, safety, maintainability, and regression review.
 
 Agents must respect the same approval boundaries. Delegation does not grant additional permissions.
 

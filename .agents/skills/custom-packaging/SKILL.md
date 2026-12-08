@@ -33,7 +33,7 @@ Conventions for packaging custom or out-of-tree applications and plugins in Ghif
 
 4. **Patches & Desktop Entries**:
    - Keep local `.patch` files alongside the derivation (e.g., `modules/nixos/desktop/packages/*.patch`) and document *why* the patch exists.
-   - Install `.desktop` files and icons into `$out/share/applications/` and `$out/share/icons/hicolor/...` in `postInstall` / `installPhase` so GUI launchers integrate cleanly with KDE Plasma.
+   - Install `.desktop` files and icons into `$out/share/applications/` and `$out/share/icons/hicolor/...` in `postInstall` / `installPhase` so GUI launchers integrate cleanly with KDE Plasma and Niri.
 
 5. **Validation**:
    - Always validate with `nix flake check --no-build` and build the specific derivation (`nix build` or `nixos-rebuild build`) before considering the package complete.

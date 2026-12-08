@@ -11,18 +11,16 @@ Conventions for credentials, SSH agent, Git commit signing, and firewall configu
 
 1. **SSH Agent Socket**:
    - Location: `~/.1password/agent.sock`
-   - Configured in SSH client (`home/ghiffari/modules/programs/git.nix` / SSH config):
+   - Configured in SSH client (`home/ghiffari/modules/programs/ssh.nix`):
      ```ssh-config
      Host *
          IdentityAgent ~/.1password/agent.sock
      ```
 
 2. **Git Commit Signing via SSH**:
-   - Configured declaratively in `home/ghiffari/modules/programs/git.nix`:
-     - `programs.git.settings.commit.gpgsign = true`
+   - Configured declaratively in `home/ghiffari/modules/development/git.nix`:
      - `programs.git.settings.gpg.format = "ssh"`
-     - `programs.git.settings.gpg.ssh.program = "${pkgs._1password-gui}/bin/op-ssh-sign"`
-     - `programs.git.settings.user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7o22oXJq6kC4+Z18Hia92sM6BvVf58P3P0K68tT9n1"`
+     - `programs.git.settings."gpg \"ssh\"".program = "${pkgs._1password-gui}/bin/op-ssh-sign"`
    - **Interactive Terminal Requirement**:
      - Background processes and AI subshells do not have access to the graphical interactive prompt for 1Password biometric/master password authorization.
      - Operations requiring 1Password approval (e.g. `git push`, signing commits) should be executed in the user's interactive terminal (Konsole/Kitty).
