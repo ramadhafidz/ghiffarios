@@ -6,11 +6,11 @@
 
 let
   pname = "openbot";
-  version = "0.83.0";
+  version = "0.86.1";
 
   src = fetchurl {
     url = "https://github.com/nightly-labs/openbot/releases/download/v${version}/OpenBot-${version}-x86_64.AppImage";
-    hash = "sha256-RcbgnqPjRNldjETUIp7MhoVAAqcPR6MVaG+s9UEiotw=";
+    hash = "sha256-i72Pdrc/U5oYCdUwacGjKREE66YHYVxphjm+Iv7ELUg=";
   };
 
   appimageContents = appimageTools.extract {

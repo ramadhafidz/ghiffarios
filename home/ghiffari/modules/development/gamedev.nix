@@ -7,6 +7,15 @@
     godot_4-mono  # Godot 4 Mono edition (full C# / .NET 8 support)
 
     # Unity Engine (Official Hub)
-    unityhub      # Unity Hub for managing Unity Editors (Unity 6, 2022 LTS, etc.) and projects
+    # Include libtinfo (real SONAME libtinfo.so.6 for UnityShaderCompiler/libdxcompiler.so;
+    # ncurses only symlinks it to libncursesw.so.6 which ldconfig skips in FHS env)
+    # and ocl-icd (libOpenCL.so.1 for libRadeonRays.so).
+    (unityhub.override {
+      extraLibs =
+        pkgs: with pkgs; [
+          libtinfo
+          ocl-icd
+        ];
+    })
   ];
 }

@@ -1,6 +1,80 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
+  videoMimeTypes = [
+    # Canonical video MIME types from shared-mime-info.
+    "video/3gpp"
+    "video/3gpp2"
+    "video/annodex"
+    "video/dv"
+    "video/isivideo"
+    "video/mj2"
+    "video/mp2t"
+    "video/mp4"
+    "video/mpeg"
+    "video/ogg"
+    "video/quicktime"
+    "video/vnd.avi"
+    "video/vnd.mpegurl"
+    "video/vnd.radgamettools.bink"
+    "video/vnd.radgamettools.smacker"
+    "video/vnd.rn-realvideo"
+    "video/vnd.vivo"
+    "video/vnd.youtube.yt"
+    "video/wavelet"
+    "video/webm"
+    "video/x-anim"
+    "video/x-flic"
+    "video/x-flv"
+    "video/x-javafx"
+    "video/x-matroska"
+    "video/x-matroska-3d"
+    "video/x-mjpeg"
+    "video/x-mng"
+    "video/x-ms-wmp"
+    "video/x-ms-wmv"
+    "video/x-nsv"
+    "video/x-ogm+ogg"
+    "video/x-sgi-movie"
+    "video/x-theora+ogg"
+
+    # Common aliases and video containers/playlists used by desktop apps.
+    "video/3gp"
+    "video/avi"
+    "video/divx"
+    "video/fli"
+    "video/flv"
+    "video/mkv"
+    "video/mp4v-es"
+    "video/msvideo"
+    "video/x-avi"
+    "video/x-flc"
+    "video/x-m4v"
+    "video/x-mpeg2"
+    "video/x-mpeg3"
+    "video/x-ms-afs"
+    "video/x-ms-asf"
+    "video/x-ms-wmx"
+    "video/x-ms-wvxvideo"
+    "video/x-msvideo"
+    "video/x-ogm"
+    "video/x-theora"
+    "application/mxf"
+    "application/smil"
+    "application/vnd.apple.mpegurl"
+    "application/vnd.ms-asf"
+    "application/vnd.rn-realmedia"
+    "application/vnd.rn-realmedia-vbr"
+    "application/x-extension-mp4"
+    "application/x-matroska"
+    "application/x-mpegurl"
+    "application/x-ogm"
+    "application/x-ogm-video"
+    "application/x-smil"
+    "application/x-streamingmedia"
+    "application/streamingmedia"
+  ];
+
   # Fast, interactive YouTube CLI searcher powered by yt-dlp, fzf, and mpv
   yts = pkgs.writeShellScriptBin "yts" ''
     set -euo pipefail
@@ -118,6 +192,11 @@ let
 in
 {
   stylix.targets.mpv.enable = false;
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = lib.genAttrs videoMimeTypes (_: [ "mpv.desktop" ]);
+  };
 
   programs.mpv = {
     enable = true;

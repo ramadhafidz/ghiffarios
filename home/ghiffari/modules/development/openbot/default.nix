@@ -11,7 +11,8 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/openbot \
-        --set OPENBOT_ANTIGRAVITY_PATH "/etc/profiles/per-user/ghiffari/bin/agy"
+        --set OPENBOT_ANTIGRAVITY_PATH "/etc/profiles/per-user/ghiffari/bin/agy" \
+        --add-flags "--password-store=gnome-libsecret"
     '';
     meta = openbotRaw.meta;
   };

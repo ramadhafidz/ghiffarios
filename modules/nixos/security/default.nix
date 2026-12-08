@@ -17,6 +17,23 @@
 
   security.polkit.enable = true;
 
+  # Allow the desktop user to mount only the two fixed NTFS data volumes
+  # managed by this host's fileSystems configuration.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      var mountableFilesystems = [
+        "6EE23427E233F1C7", // Nexus
+        "1842908842906C6E"  // Switch
+      ];
+
+      if (subject.user === "ghiffari" &&
+          action.id === "org.freedesktop.udisks2.filesystem-mount-system" &&
+          mountableFilesystems.indexOf(action.lookup("id.uuid")) !== -1) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
   # Restrict sudo to wheel group members and require password authentication
   security.sudo = {
     wheelNeedsPassword = true;
