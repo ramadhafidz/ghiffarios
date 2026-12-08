@@ -199,6 +199,47 @@
         "type": "github"
       }
     },
+    "m3shapes": {
+      "inputs": {
+        "nixpkgs": [
+          "niri-dots",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787906858,
+        "narHash": "sha256-YZelgEZflFNwGutX4/tIzBdbOeghJgE2oDw0uWYGxns=",
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
+        "type": "github"
+      }
+    },
+    "niri-dots": {
+      "inputs": {
+        "m3shapes": "m3shapes",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quickshell": "quickshell"
+      },
+      "locked": {
+        "lastModified": 1796744638,
+        "narHash": "sha256-f2P8Bwmgrmkoc+Xe33a3UcJfPcn6e7JDozRONWtyah4=",
+        "path": "/home/ghiffari/Workspace/personal/niri-dots",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/ghiffari/Workspace/personal/niri-dots",
+        "type": "path"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794872590,
@@ -256,6 +297,28 @@
         "type": "github"
       }
     },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "niri-dots",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "ref": "refs/heads/master",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "revCount": 879,
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      },
+      "original": {
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      }
+    },
     "recompia": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -279,6 +342,7 @@
         "dwproton": "dwproton",
         "home-manager": "home-manager",
         "latte-dock-ng": "latte-dock-ng",
+        "niri-dots": "niri-dots",
         "nixpkgs": "nixpkgs",
         "recompia": "recompia",
         "sops-nix": "sops-nix",

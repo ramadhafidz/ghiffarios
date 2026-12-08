@@ -12,6 +12,7 @@
     ./blur.nix
     ./animations.nix
     ./global-theme.nix
+    ./keyring.nix
     ./dock.nix
     ./fonts.nix
     ./niri.nix

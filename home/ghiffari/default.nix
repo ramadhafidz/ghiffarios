@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.sops-nix.homeManagerModules.sops
+    inputs.niri-dots.homeManagerModules.default
 
     ./modules/gaming
     ./modules/desktop
@@ -16,6 +17,8 @@
   home.homeDirectory = "/home/ghiffari";
 
   home.stateVersion = "26.05";
+
+  niriDots.fullShell.enable = true;
 
   programs.home-manager.enable = true;
 }

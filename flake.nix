@@ -9,6 +9,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        niri-dots = {
+            url = "path:/home/ghiffari/Workspace/personal/niri-dots";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         dwproton = {
             url = "github:imaviso/dwproton-flake";
             inputs.nixpkgs.follows = "nixpkgs";

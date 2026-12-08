@@ -5,6 +5,17 @@
     xwayland-satellite
   ];
 
+  # Niri sets XDG_CURRENT_DESKTOP=niri. These desktop-specific associations
+  # keep Niri's defaults separate from Plasma's.
+  xdg.configFile."niri-mimeapps.list".text = ''
+    [Default Applications]
+    inode/directory=thunar.desktop;
+    x-scheme-handler/http=zen.desktop;
+    x-scheme-handler/https=zen.desktop;
+    text/html=zen.desktop;
+    application/xhtml+xml=zen.desktop;
+  '';
+
   xdg.configFile."niri/config.kdl".text = ''
     input {
         keyboard {
@@ -21,7 +32,12 @@
 
     layout {
         gaps 12
-        center-focused-column "never"
+        center-focused-column "always"
+
+        struts {
+            left 8
+            right 8
+        }
 
         preset-column-widths {
             proportion 0.33333
@@ -60,8 +76,9 @@
         Mod+Shift+Slash { show-hotkey-overlay; }
 
         Mod+Return hotkey-overlay-title="Open Terminal: kitty" { spawn "kitty"; }
-        Mod+E hotkey-overlay-title="Open File Manager: dolphin" { spawn "dolphin"; }
+        Mod+E hotkey-overlay-title="Open File Manager: Thunar" { spawn "thunar"; }
         Mod+Space hotkey-overlay-title="Run Launcher: krunner" { spawn "krunner"; }
+        Mod+D { spawn "niri-dots-shell" "ipc" "call" "shortcut_launcher" "trigger"; }
 
         Mod+Q repeat=false { close-window; }
         Mod+O repeat=false { toggle-overview; }
