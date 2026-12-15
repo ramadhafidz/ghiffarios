@@ -1,9 +1,25 @@
 { pkgs, ... }:
 
 {
+  # programs.niri.enable in nixpkgs does not bundle xwayland-satellite, so keep
+  # it here for XWayland support in Niri, along with slurp for Wayland region
+  # selection (used by niri-dots-shell screen recording).
   home.packages = with pkgs; [
     xwayland-satellite
+    slurp
   ];
+
+  # Prevent Plasma-oriented tray daemons from auto-starting in Niri while
+  # preserving their full upstream .desktop definitions for Plasma 6.
+  xdg.configFile."autostart/blueman.desktop".text = ''
+    ${builtins.readFile "${pkgs.blueman}/etc/xdg/autostart/blueman.desktop"}
+    NotShowIn=niri;
+  '';
+
+  xdg.configFile."autostart/org.kde.kdeconnect.daemon.desktop".text = ''
+    ${builtins.readFile "${pkgs.kdePackages.kdeconnect-kde}/etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop"}
+    NotShowIn=niri;
+  '';
 
   # Niri sets XDG_CURRENT_DESKTOP=niri. These desktop-specific associations
   # keep Niri's defaults separate from Plasma's.
@@ -65,6 +81,28 @@
     window-rule {
         geometry-corner-radius 12
         clip-to-geometry true
+    }
+
+    // Niri 26.04 does not support `match is-fullscreen=true`; disable clipping
+    // for common fullscreen game windows so direct scanout is not blocked.
+    // Gaming rules (12 Des 2026): Steam games kept failing to get past loading
+    // screens in Niri while the same games worked in Plasma Wayland. Likely
+    // causes: Niri stops redrawing unfocused/invisible windows (frame callback
+    // stall) and tiling forced game windows (1366x768) into a half-width column.
+    // open-floating + open-fullscreen stop the forced resize and keep the game
+    // visible/focused so it keeps receiving frame callbacks.
+    // NOTE: `offscreen-fps` would be the direct fix for the frame callback
+    // stall, but it is only available in the NEXT niri release after 26.04
+    // (verified 12 Des 2026: niri 26.04 `niri validate` rejects it, wiki says
+    // "Since: next release"). Re-add `offscreen-fps 5` here after upgrading
+    // niri past 26.04. Until then, Gamescope is the fallback if games still
+    // freeze when unfocused.
+    window-rule {
+        match app-id=r#"^steam_app_|^gamescope$"#
+        geometry-corner-radius 0
+        clip-to-geometry false
+        open-floating true
+        open-fullscreen true
     }
 
     window-rule {
@@ -149,15 +187,15 @@
         Mod+Shift+Minus { set-window-height "-10%"; }
         Mod+Shift+Equal { set-window-height "+10%"; }
 
-        XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-        XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-        XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-        XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+        XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+" "-l" "1.0"; }
+        XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+        XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+        XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
-        XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-        XF86AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
-        XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
-        XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
+        XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+        XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }
+        XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+        XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
 
         XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
         XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }

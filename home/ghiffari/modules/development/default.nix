@@ -10,8 +10,11 @@
     ./agy
     ./omp
     ./claude-code
+    ./codex
     ./openbot
     ./orca
+    ./opencode-hop
+    ./t3code
     ./reversing.nix
   ];
 }

@@ -25,8 +25,8 @@ Configured declaratively in `modules/nixos/core/default.nix`:
    - `nix.gc.automatic = true`
    - `nix.gc.dates = "weekly"`
    - `nix.gc.options = "--delete-older-than 7d"`
-   - `systemd.services.nix-gc.preStart`: prunes system profile generations to keep at most 10 (`--delete-generations +10`).
-   - `boot.loader.systemd-boot.configurationLimit = lib.mkDefault 10`: caps `/boot` EFI entries.
+   - `systemd.services.nix-gc.preStart`: prunes system profile generations to keep at most 5 (`--delete-generations +5`).
+   - `boot.loader.systemd-boot.configurationLimit = lib.mkDefault 5`: caps `/boot` EFI entries.
 
 4. **Nix Store Deduplication (`nix.optimise`)**:
    - `nix.optimise.automatic = true`

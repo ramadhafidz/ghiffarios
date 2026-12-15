@@ -4,7 +4,7 @@ This document summarizes the active host configuration (`hosts/ghiffari-workstat
 
 ## Host Configuration (`hosts/ghiffari-workstation/`)
 
-- **Boot & Hostname (`default.nix`)**: `systemd-boot` with EFI variable updates (`configurationLimit = 10` in `modules/nixos/core/default.nix`), hostname `ghiffari-workstation`, `system.stateVersion = "26.05"`.
+- **Boot & Hostname (`default.nix`)**: `systemd-boot` with EFI variable updates (`configurationLimit = 5` in `modules/nixos/core/default.nix`), hostname `ghiffari-workstation`, `system.stateVersion = "26.05"`.
 - **Filesystems (`hardware-configuration.nix`)**: LUKS2 encrypted root device (`luks-98dfc9e4-d38b-4a02-97ac-d26a84f09386`) on Btrfs with subvolumes for `/`, `/home` (`subvol=home`), and `/nix` (`subvol=nix`), plus `/boot` (`vfat`), `kvm-intel`, and Intel microcode updates.
 - **Local Backup (`hardware-configuration.nix.local`)**: Untracked and gitignored machine backup; must never be overwritten, staged, or deleted.
 - **GPU & Specialisation**:
@@ -20,16 +20,16 @@ This document summarizes the active host configuration (`hosts/ghiffari-workstat
 
 ### Core (`modules/nixos/core/`)
 
-- `default.nix`: `Asia/Jakarta` timezone, `en_US.UTF-8` locale, `programs.git`, `programs.firefox`, flakes enabled, `allowUnfree = true`, weekly `nix.gc` (`--delete-older-than 7d`, retaining last 10 system generations), `nix.optimise.automatic = true`, weekly `fstrim`, and monthly `btrfs.autoScrub` on `/`.
+- `default.nix`: `Asia/Jakarta` timezone, `en_US.UTF-8` locale, `programs.git`, `programs.firefox`, flakes enabled, `allowUnfree = true`, weekly `nix.gc` (`--delete-older-than 7d`, retaining last 5 system generations), `nix.optimise.automatic = true`, weekly `fstrim`, and monthly `btrfs.autoScrub` on `/`.
 - `nh.nix`: `programs.nh.enable = true` pointing `flake` to `/home/ghiffari/Workspace/personal/ghiffarios`.
 - `nix-ld.nix`: dynamic linker libraries `stdenv.cc.cc`, `zlib`, `glib`, `libglvnd`, and `libtinfo`.
 - `snapshots.nix`: `services.snapper.configs.home` with hourly snapshots (`ALLOW_USERS = [ "ghiffari" ]`, timeline retention 5 hourly / 7 daily / 4 weekly / 3 monthly).
 
 ### Networking & Services (`modules/nixos/networking/`, `services/`)
 
-- `networking/default.nix`: NetworkManager (wired metric `100`, Wi-Fi metric `300`, powersave off, permanent MAC), `systemd-resolved` with DNS-over-TLS (`1.1.1.1`/`1.0.0.1` primary, Quad9 fallback), `tcp_bbr` + `fq` congestion control, and strict incoming firewall (`checkReversePath = "loose"` for VPNs).
+- `networking/default.nix`: NetworkManager (wired metric `100`, Wi-Fi metric `300`, powersave off, permanent MAC), `systemd-resolved` with Cloudflare DNS-over-TLS as system DNS, `tcp_bbr` + `fq` congestion control, and incoming firewall (`checkReversePath = "loose"` for VPNs). Global resolved DNS does not claim `~.`, so Tailscale's catch-all DNS route takes precedence while enabled. DHCP DNS remains available to NetworkManager; without Tailscale, eligible per-link DNS may be queried alongside Cloudflare and must support strict DoT. Quad9 `FallbackDNS` is used only when no other DNS server configuration is known, not as failover on Cloudflare timeouts.
 - `services/ssh.nix`: OpenSSH on port 22 with `openFirewall = false` (VPN-only reachability), key-only authentication (`PermitRootLogin = "no"`, `AllowUsers = [ "ghiffari" "muse" ]`), and `services.fail2ban` (`maxretry = 5`, `bantime = "1h"`).
-- `services/tailscale.nix` & `services/netbird.nix`: Tailscale and NetBird (`useRoutingFeatures = "both"`, trusting `wt0` and `tailscale0`).
+- `services/tailscale.nix` & `services/netbird.nix`: Tailscale and NetBird (`useRoutingFeatures = "both"`, trusting `wt0` and `tailscale0`). Tailscale keeps `--accept-dns=true` for MagicDNS, search domains, and tailnet-defined public/split DNS; no logout, route reset, or tailnet-wide DNS change is performed. Known public resolvers can be upgraded to DoH by Tailscale, but this is not a strict encrypted-only policy. These settings take effect on an explicitly approved rebuild; existing Tailscale authentication state is retained.
 - `services/waydroid.nix`: `virtualisation.waydroid` using `pkgs.waydroid-nftables`.
 
 ### Gaming (`modules/nixos/gaming/`)

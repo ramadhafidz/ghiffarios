@@ -38,6 +38,26 @@
   security.sudo = {
     wheelNeedsPassword = true;
     execWheelOnly = true;
+
+    # Passwordless activation for the single-admin workstation user, scoped to
+    # the rebuild entry points only. Everything else still asks for a password.
+    # Note: the OpenBot agent sandbox runs with NoNewPrivs, so this does not let
+    # the agent escalate; it only removes the prompt in an interactive terminal.
+    extraRules = [
+      {
+        users = [ "ghiffari" ];
+        commands = [
+          {
+            command = "/run/current-system/sw/bin/nixos-rebuild";
+            options = [ "NOPASSWD" ];
+          }
+          {
+            command = "/run/current-system/sw/bin/nh";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
   };
 
   # ---------------------------------------------------------

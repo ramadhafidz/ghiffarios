@@ -24,7 +24,7 @@ GhiffariOS keeps all sensitive values out of Git history and raw Nix store paths
 
 ## Maintenance & Snapshots
 
-- **Nix Store GC & Optimise (`modules/nixos/core/default.nix`)**: runs weekly (`--delete-older-than 7d`) while keeping the latest 10 system generations in `/nix/var/nix/profiles/system`, plus automatic store deduplication (`nix.optimise.automatic = true`).
+- **Nix Store GC & Optimise (`modules/nixos/core/default.nix`)**: runs weekly (`--delete-older-than 7d`) while keeping the latest 5 system generations in `/nix/var/nix/profiles/system`, plus automatic store deduplication (`nix.optimise.automatic = true`).
 - **Storage Health (`modules/nixos/core/default.nix`)**: weekly `services.fstrim` and monthly `services.btrfs.autoScrub` on `/`.
 - **Home Snapshots (`modules/nixos/core/snapshots.nix`)**: `services.snapper.configs.home` takes hourly snapshots of `/home` (requires `/home/.snapshots` subvolume created once manually).
 

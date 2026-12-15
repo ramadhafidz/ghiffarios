@@ -32,14 +32,16 @@
 
   # ---------------------------------------------------------
   # DNS-over-TLS (DoT via systemd-resolved)
-  # Bypasses ISP DNS hijacking (IndiHome/TrustPositif)
+  # System DNS when no VPN DNS route takes precedence.
   # ---------------------------------------------------------
   services.resolved = {
     enable = true;
     settings.Resolve = {
       DNSOverTLS = "true";
       DNSSEC = "allow-downgrade";
-      Domains = [ "~." ];
+      # Do not claim ~.: Tailscale owns the catch-all while its DNS is enabled.
+      # More-specific VPN DNS routes (including MagicDNS) remain authoritative.
+      # Used only when no global/per-link DNS servers are known, not on timeout.
       FallbackDNS = [
         "9.9.9.9#dns.quad9.net"
         "149.112.112.112#dns.quad9.net"
@@ -128,21 +130,8 @@
     pkgs.openvpn
   ];
 
-  systemd.services.spoofdpi = {
-    description = "SpoofDPI Anti-Censorship Proxy Service";
-    after = [ "network.target" "systemd-resolved.service" ];
-    wants = [ "systemd-resolved.service" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      ExecStart = "${pkgs.spoofdpi}/bin/spoofdpi --listen-addr 127.0.0.1:8088 --dns-mode system --silent";
-      Restart = "on-failure";
-      RestartSec = "3s";
-      DynamicUser = true;
-      # Hardening
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      NoNewPrivileges = true;
-      PrivateTmp = true;
-    };
-  };
+  # SpoofDPI service DINONAKTIFKAN 12 Des 2026 atas permintaan user
+  # (makan ~107% CPU terus-menerus). Untuk mengaktifkan lagi, hapus baris
+  # enable = false di bawah ini. Binary pkgs.spoofdpi tetap terinstall.
+  systemd.services.spoofdpi.enable = false;
 }

@@ -26,7 +26,7 @@ GhiffariOS supports two desktop sessions managed from SDDM (`modules/nixos/deskt
 ### Niri Session (`home/ghiffari/modules/desktop/niri.nix` & `niri-dots`)
 
 - `home/ghiffari/default.nix` imports `inputs.niri-dots.homeManagerModules.default` and enables `niriDots.fullShell.enable = true`.
-- `niri.nix` installs `xwayland-satellite`, writes `~/.config/niri/config.kdl` (gaps `12`, `center-focused-column "always"`, struts `left 8`/`right 8`, `Mod+E` → `thunar`, `Mod+Space` → `krunner`, `Mod+D` → `niri-dots-shell ipc call shortcut_launcher trigger`), and isolates Niri MIME defaults in `~/.config/niri-mimeapps.list` (`thunar.desktop` for directories, `zen.desktop` for HTTP/HTTPS/HTML).
+- `niri.nix` installs `xwayland-satellite`, writes `~/.config/niri/config.kdl` (gaps `12`, `center-focused-column "always"`, struts `left 8`/`right 8`, `Mod+E` → `thunar`, `Mod+Space` → `krunner`, `Mod+D` → `niri-dots-shell ipc call shortcut_launcher trigger`, direct `spawn` for `wpctl`/`playerctl` media keys, and `clip-to-geometry false` for `steam_app_*`/`gamescope`), overrides `blueman.desktop` and `org.kde.kdeconnect.daemon.desktop` with `NotShowIn=niri;` in `~/.config/autostart/`, and isolates Niri MIME defaults in `~/.config/niri-mimeapps.list` (`thunar.desktop` for directories, `zen.desktop` for HTTP/HTTPS/HTML).
 
 ### Unified Secret Service Across Both Sessions
 
@@ -36,7 +36,7 @@ GhiffariOS supports two desktop sessions managed from SDDM (`modules/nixos/deskt
 ## User Applications, Gaming & Development (`home/ghiffari/modules/`)
 
 - **Programs (`programs/`)**:
-  - Standard & wrapped apps in `default.nix`: `brave`, `discord`, `vesktop`, `vscodium`, `telegram-desktop`, `pear-desktop`, `scrcpy`, `android-tools`, `gpu-screen-recorder-gtk`, `thunar`, `sigil`, `pandoc`, `poppler-utils`, `unrar`, `p7zip`.
+  - Standard & wrapped apps in `default.nix`: `brave`, `discord`, `vesktop`, `vscodium`, `telegram-desktop`, `qbittorrent`, `pear-desktop`, `scrcpy`, `android-tools`, `gpu-screen-recorder-gtk`, `thunar`, `sigil`, `pandoc`, `poppler-utils`, `unrar`, `p7zip`.
   - Custom derivations (`package.nix` + `default.nix`): `ani-cli-rs` (with `indonesian-subs.lua` mpv script), `wibu-cli`, `lichii`, `ytmusic-tui`, `zen-browser` (`wrapFirefox` + `ffmpeg_8`), and `artcraft`.
   - `mpv.nix`: `vo = "gpu-next"`, `hwdec = "auto-safe"`, `uosc`/`thumbfast`/`mpris`, `yts` CLI wrapper, and `xdg.mimeApps` binding video MIME types to `mpv.desktop`.
   - `zsh.nix` & `fastfetch.nix`: Oh My Zsh + Starship prompt, `pokefetch` startup banner, `update` rebuild alias, and `proxy-on`/`proxy-off`/`proxy-status` helpers.

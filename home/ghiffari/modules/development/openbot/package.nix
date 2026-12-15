@@ -6,11 +6,11 @@
 
 let
   pname = "openbot";
-  version = "0.86.1";
+  version = "0.89.0";
 
   src = fetchurl {
     url = "https://github.com/nightly-labs/openbot/releases/download/v${version}/OpenBot-${version}-x86_64.AppImage";
-    hash = "sha256-i72Pdrc/U5oYCdUwacGjKREE66YHYVxphjm+Iv7ELUg=";
+    hash = "sha256-3rS+y7oAtC26PCzOrB2MUWmgIwiYyjVV1m0R63ehBjE=";
   };
 
   appimageContents = appimageTools.extract {
@@ -24,7 +24,7 @@ appimageTools.wrapType2 {
     if [ -f "${appimageContents}/openbot.desktop" ]; then
       install -Dm644 "${appimageContents}/openbot.desktop" "$out/share/applications/${pname}.desktop"
       substituteInPlace "$out/share/applications/${pname}.desktop" \
-        --replace-fail "Exec=AppRun" "Exec=${pname}" \
+        --replace-fail "Exec=AppRun" "Exec=$out/bin/${pname}" \
         --replace-fail "Icon=openbot" "Icon=$out/share/pixmaps/${pname}.png"
     fi
     if [ -f "${appimageContents}/openbot.png" ]; then
